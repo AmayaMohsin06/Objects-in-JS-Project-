@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Arguments in JS</title>
+</head>
+
+<body>
+    <h1>Sum of Arguments Project</h1>
+    <h2>..Introduction to Objects in JavaScript..</h2>
+
+    <h3>---Addition---</h3>
+    <p id="demoAdd"></p>
+
+    <h3>---Subtraction---</h3>
+    <p id="demoSub"></p>
+
+    <h3>---Multiplication---</h3>
+    <p id="demoMul"></p>
+
+    <script>
+        function AddNumbers() {
+            var sum = 0;
+            for (var i = 0; i < arguments.length; i++) {
+                sum += arguments[i];
+            }
+            return sum;
+        }
+        function SubtractNumbers() {
+            if (arguments.length === 0) return 0;
+            var result = arguments[0];
+            for (var i = 1; i < arguments.length; i++) {
+                result -= arguments[i];
+            }
+            return result;
+        }
+        function MultiplyNumbers() {
+            if (arguments.length === 0) return 0;
+            var product = 1;
+            for (var i = 0; i < arguments.length; i++) {
+                product *= arguments[i];
+            }
+            return product;
+        }
+        document.getElementById("demoAdd").innerHTML = "Addition Result: " + AddNumbers(6, 9, 11);
+        document.getElementById("demoSub").innerHTML = "Subtraction Result: " + SubtractNumbers(20, 6, 2);
+        document.getElementById("demoMul").innerHTML = "Multiplication Result: " + MultiplyNumbers(2, 3, 4);
+    </script>
+</body>
+
+</html>
